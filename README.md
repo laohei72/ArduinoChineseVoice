@@ -27,10 +27,47 @@
 
 ## 开发环境
 
-- Visual Studio Code
-- PlatformIO
-- 串口监视器
+- PlatformIO Core（命令行）
+- 终端编译、烧录和串口监视
 - FFmpeg（用于音频格式转换）
+
+当前阶段不使用 VS Code 的串口监视按钮，统一通过 PlatformIO 命令行操作，避免本机 IDE 监视器设置覆盖项目波特率。
+
+## 终端操作（Windows PowerShell）
+
+当前默认环境为 ESP8266，串口为 COM5，波特率为 115200。
+
+在项目根目录执行：
+
+```powershell
+# 查看当前默认环境配置
+platformio project config
+
+# 编译 ESP8266
+platformio run
+
+# 烧录 ESP8266
+platformio run -t upload
+
+# 打开串口监视器（读取 platformio.ini 中的 COM5 / 115200）
+platformio run -t monitor
+
+# 编译、烧录后再打开串口监视器
+platformio run -t upload
+platformio run -t monitor
+```
+
+串口监视器退出快捷键：`Ctrl+C`。
+
+不要使用 `platformio device monitor --baud 9600`。该命令显式指定 9600，会覆盖项目配置。需要监视时使用上面的 `platformio run -t monitor`，让 PlatformIO 读取当前环境的 `monitor_port` 和 `monitor_speed`。
+
+如需操作 ATmega328P 环境，显式指定：
+
+```powershell
+platformio run -e wifi_r3_atmega328p
+platformio run -t upload -e wifi_r3_atmega328p
+platformio run -t monitor -e wifi_r3_atmega328p
+```
 
 ## 开发状态
 
